@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Tiny_tales.Models.BlogPost>
+
+<h1>Blog</h1>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        ✍️ Create new post
+    </a>
+}
+else
+{
+    <p>
+        <a asp-area="Identity" asp-page="/Account/Login">Login</a>
+        to create a post.
+    </p>
+}
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted mt-5">
+        <h4>No stories yet ✨</h4>
+        <p>Be the first to share a tiny tale.</p>
+    </div>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        var words = item.Content
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Length;
+
+        var readTime = Math.Max(1, words / 200);
+
+        <div class="post-card mb-4">
+            <h3>@item.Title</h3>
+
+            <p>
+                @(item.Content.Length > 150
+                    ? item.Content.Substring(0, 150) + "..."
+                    : item.Content)
+            </p>
+
+            <small class="text-muted">
+                @(item.Author?.DisplayName ?? item.Author?.Email ?? "Unknown")
+                • @item.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy")
+                • ⏱ @readTime min read
+            </small>
+
+            <div class="mt-2">
+                <a asp-action="Details" asp-route-id="@item.Id">
+                    Read more
+                </a>
+
+                @if (User.Identity?.IsAuthenticated == true &&
+               item.AuthorId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                {
+                    <span> | </span>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <span> | </span>
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                }
+            </div>
+        </div>
+    }
+}

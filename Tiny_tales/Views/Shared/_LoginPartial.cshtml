@@ -1,0 +1,33 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Tiny_tales.Areas.Identity.Data
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var me = await UserManager.GetUserAsync(User);
+        var name = me?.DisplayName ?? me?.Email ?? "Account";
+
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Profiles" asp-action="Edit">
+                Hello @name!
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" method="post">
+                <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+        </li>
+    }
+</ul>

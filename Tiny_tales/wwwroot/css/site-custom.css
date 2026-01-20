@@ -1,0 +1,65 @@
+﻿/* ===== Tiny Tales Cute Theme ===== */
+
+body {
+    background: #faf7f2;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #ff7f50 !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-weight: 700;
+    color: #333;
+}
+
+/* Blog post cards */
+.post-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #ff7f50;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #ff6a33;
+    }
+
+/* Links */
+a {
+    color: #ff7f50;
+}
+
+    a:hover {
+        color: #ff6a33;
+    }
+
+/* Comment box */
+textarea {
+    border-radius: 8px;
+}
+
+/* Footer */
+footer {
+    background: white;
+    padding: 10px;
+    margin-top: 40px;
+    text-align: center;
+    color: #777;
+}

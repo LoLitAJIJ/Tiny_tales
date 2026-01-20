@@ -1,0 +1,38 @@
+﻿@model Tiny_tales.Areas.Identity.Data.ApplicationUser
+
+@{
+    ViewData["Title"] = "Profile";
+    var posts = (List<Tiny_tales.Models.BlogPost>)ViewBag.Posts;
+}
+
+<h2>@(Model.DisplayName ?? Model.Email)</h2>
+
+@if (!string.IsNullOrWhiteSpace(Model.Bio))
+{
+        <p>@Model.Bio</p>
+}
+
+<hr />
+<h4>Posts</h4>
+
+@if (posts.Count == 0)
+{
+        <p>No posts yet.</p>
+}
+else
+{
+        <ul>
+        @foreach (var p in posts)
+        {
+                    <li>
+                        <a asp-controller="BlogPosts"
+                           asp-action="Details"
+                           asp-route-id="@p.Id">
+                    @p.Title
+                        </a>
+                        <small> (@p.CreatedAt.ToLocalTime())</small>
+                    </li>
+        }
+        </ul>
+}
+

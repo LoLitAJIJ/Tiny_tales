@@ -1,0 +1,79 @@
+﻿@model Tiny_tales.Areas.Identity.Data.ApplicationUser
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<h2>Edit Profile</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <!-- ===================== -->
+    <!-- PUBLIC PROFILE -->
+    <!-- ===================== -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Public Profile</h4>
+            <p class="text-muted">
+                This is how other users see you.
+            </p>
+
+            <div class="mb-3">
+                <label class="form-label">Display name</label>
+                <input name="DisplayName"
+                       class="form-control"
+                       value="@Model.DisplayName"
+                       maxlength="30"
+                       required />
+                <small class="text-muted">
+                    Choose a cute handle (2–30 characters).
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Bio</label>
+                <textarea name="Bio"
+                          class="form-control"
+                          rows="4"
+                          maxlength="500">@Model.Bio</textarea>
+                <small class="text-muted">
+                    Tell people a little about yourself.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- ACCOUNT INFO -->
+    <!-- ===================== -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Account Information</h4>
+
+            <div class="mb-2">
+                <label class="form-label">Email</label>
+                <input class="form-control"
+                       value="@Model.Email"
+                       disabled />
+            </div>
+
+            <!-- Username is intentionally NOT shown -->
+        </div>
+    </div>
+
+    <!-- ===================== -->
+    <!-- ACTIONS -->
+    <!-- ===================== -->
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            Save changes
+        </button>
+
+        <a class="btn btn-outline-secondary"
+           href="/Profiles/@Model.Id">
+            Cancel
+        </a>
+    </div>
+</form>
